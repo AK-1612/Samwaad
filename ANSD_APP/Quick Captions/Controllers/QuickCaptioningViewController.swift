@@ -570,26 +570,28 @@ class QuickCaptioningViewController: UIViewController,
     // MARK: - Audio Configuration (🚨 FIXED VPIO ERRORS HERE)
 
     private func setupAudioSession() {
-        do {
-            let session = AVAudioSession.sharedInstance()
+        DispatchQueue.global(qos: .userInitiated).async {
+            do {
+                let session = AVAudioSession.sharedInstance()
 
-            #if targetEnvironment(simulator)
-            // Simulator's virtual audio driver is more stable with .voiceChat and default mode.
-            try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
-            print("✅ [AudioSession] Simulator mode active (.playAndRecord)")
-            #else
-            try session.setCategory(
-                .record,
-                mode: .measurement,
-                options: [.mixWithOthers, .allowBluetooth, .allowBluetoothA2DP]
-            )
-            try session.setPreferredIOBufferDuration(0.02)
-            print("✅ [AudioSession] Measurement mode active (raw audio)")
-            #endif
+                #if targetEnvironment(simulator)
+                // Simulator's virtual audio driver is more stable with .voiceChat and default mode.
+                try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
+                print("✅ [AudioSession] Simulator mode active (.playAndRecord)")
+                #else
+                try session.setCategory(
+                    .record,
+                    mode: .measurement,
+                    options: [.mixWithOthers, .allowBluetooth, .allowBluetoothA2DP]
+                )
+                try session.setPreferredIOBufferDuration(0.02)
+                print("✅ [AudioSession] Measurement mode active (raw audio)")
+                #endif
 
-            try session.setActive(true, options: .notifyOthersOnDeactivation)
-        } catch {
-            print("❌ Session error: \(error)")
+                try session.setActive(true, options: .notifyOthersOnDeactivation)
+            } catch {
+                print("❌ Session error: \(error)")
+            }
         }
     }
 

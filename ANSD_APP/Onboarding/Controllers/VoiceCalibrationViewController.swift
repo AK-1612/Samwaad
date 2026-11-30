@@ -306,24 +306,33 @@ class VoiceCalibrationViewController: UIViewController {
 
     // MARK: - Audio Recorder (16kHz for VL1004 compatibility)
 
-    private func setupAudioRecorder(for sentenceIndex: Int) {
-        let session = AVAudioSession.sharedInstance()
-        do {
-            try session.setCategory(.playAndRecord, mode: .default, options: .defaultToSpeaker)
-            try session.setActive(true)
-            let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            let url = docs.appendingPathComponent("VoiceProfile_Sentence\(sentenceIndex).m4a")
-            let settings: [String: Any] = [
-                AVFormatIDKey: Int(kAudioFormatMPEG4AAC),
-                AVSampleRateKey: 16000,   // 16kHz to match VL1004 model
-                AVNumberOfChannelsKey: 1,
-                AVEncoderAudioQualityKey: AVAudioQuality.high.rawValue
-            ]
-            audioRecorder = try AVAudioRecorder(url: url, settings: settings)
-            audioRecorder?.isMeteringEnabled = true
-            audioRecorder?.prepareToRecord()
-        } catch {
-            print("VoiceCalibration: Recorder setup failed — \(error)")
+    private func setupAudioRecorder(for sentenceIndex: Int, completion: @escaping (AVAudioRecorder?) -> Void) {
+        DispatchQueue.global(qos: .userInitiated).async {
+            let session = AVAudioSession.sharedInstance()
+            do {
+                try session.setCategory(.playAndRecord, mode: .default, options: .defaultToSpeaker)
+                try session.setActive(true)
+                let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+                let url = docs.appendingPathComponent("VoiceProfile_Sentence\(sentenceIndex).m4a")
+                let settings: [String: Any] = [
+                    AVFormatIDKey: Int(kAudioFormatMPEG4AAC),
+                    AVSampleRateKey: 16000,   // 16kHz to match VL1004 model
+                    AVNumberOfChannelsKey: 1,
+                    AVEncoderAudioQualityKey: AVAudioQuality.high.rawValue
+                ]
+                let recorder = try AVAudioRecorder(url: url, settings: settings)
+                recorder.isMeteringEnabled = true
+                recorder.prepareToRecord()
+                DispatchQueue.main.async {
+                    self.audioRecorder = recorder
+                    completion(recorder)
+                }
+            } catch {
+                print("VoiceCalibration: Recorder setup failed — \(error)")
+                DispatchQueue.main.async {
+                    completion(nil)
+                }
+            }
         }
     }
 
@@ -392,27 +401,29 @@ class VoiceCalibrationViewController: UIViewController {
         updatePromptText(index: index)
         phase = .recording(index)
 
-        setupAudioRecorder(for: index)
-
-        // Safety guard — if audioRecorder failed to initialise, abort gracefully
-        guard let recorder = audioRecorder else {
-            print("VoiceCalibration: audioRecorder is nil for sentence \(index) — aborting.")
-            DispatchQueue.main.async { self.phase = .mismatch }
-            return
-        }
-
-        recorder.record()
-        startMeteringAnimation()
-
-        // Each sentence gets 7 seconds of recording time (model needs 6s = 96,000 samples @ 16kHz, plus 1s buffer)
-        phaseTimer = Timer.scheduledTimer(withTimeInterval: 7.0, repeats: false) { [weak self] _ in
+        setupAudioRecorder(for: index) { [weak self] recorder in
             guard let self else { return }
-            self.audioRecorder?.stop()
-            self.stopMeteringAnimation()
 
-            // Enter verification phase
-            self.phase = .verifying(index)
-            self.verifySentence(index: index)
+            // Safety guard — if audioRecorder failed to initialise, abort gracefully
+            guard let recorder = recorder else {
+                print("VoiceCalibration: audioRecorder is nil for sentence \(index) — aborting.")
+                self.phase = .mismatch
+                return
+            }
+
+            recorder.record()
+            self.startMeteringAnimation()
+
+            // Each sentence gets 7 seconds of recording time (model needs 6s = 96,000 samples @ 16kHz, plus 1s buffer)
+            self.phaseTimer = Timer.scheduledTimer(withTimeInterval: 7.0, repeats: false) { [weak self] _ in
+                guard let self else { return }
+                self.audioRecorder?.stop()
+                self.stopMeteringAnimation()
+
+                // Enter verification phase
+                self.phase = .verifying(index)
+                self.verifySentence(index: index)
+            }
         }
     }
 
