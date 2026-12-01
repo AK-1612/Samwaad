@@ -184,7 +184,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 02AE99462ED5711C0079EA2B /* Build configuration list for PBXProject "Sāmwaad" */;
+			buildConfigurationList = 02AE99462ED5711C0079EA2B /* Build configuration list for PBXProject "Samwaad" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -505,7 +505,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		02AE99462ED5711C0079EA2B /* Build configuration list for PBXProject "Sāmwaad" */ = {
+		02AE99462ED5711C0079EA2B /* Build configuration list for PBXProject "Samwaad" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				02AE99612ED5711D0079EA2B /* Debug */,

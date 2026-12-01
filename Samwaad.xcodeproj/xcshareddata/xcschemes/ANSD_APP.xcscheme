@@ -18,7 +18,7 @@
                BlueprintIdentifier = "02AE994A2ED5711C0079EA2B"
                BuildableName = "Sa&#x304;mwaad.app"
                BlueprintName = "Sa&#x304;mwaad"
-               ReferencedContainer = "container:Sa&#x304;mwaad.xcodeproj">
+               ReferencedContainer = "container:Samwaad.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -38,7 +38,7 @@
                BlueprintIdentifier = "404825772FE172740064219F"
                BuildableName = "Sa&#x304;mwaadUITests.xctest"
                BlueprintName = "Sa&#x304;mwaadUITests"
-               ReferencedContainer = "container:Sa&#x304;mwaad.xcodeproj">
+               ReferencedContainer = "container:Samwaad.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -61,7 +61,7 @@
             BlueprintIdentifier = "02AE994A2ED5711C0079EA2B"
             BuildableName = "Sa&#x304;mwaad.app"
             BlueprintName = "Sa&#x304;mwaad"
-            ReferencedContainer = "container:Sa&#x304;mwaad.xcodeproj">
+            ReferencedContainer = "container:Samwaad.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -78,7 +78,7 @@
             BlueprintIdentifier = "02AE994A2ED5711C0079EA2B"
             BuildableName = "Sa&#x304;mwaad.app"
             BlueprintName = "Sa&#x304;mwaad"
-            ReferencedContainer = "container:Sa&#x304;mwaad.xcodeproj">
+            ReferencedContainer = "container:Samwaad.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

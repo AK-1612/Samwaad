@@ -988,105 +988,19 @@ class FirebaseManager {
     }
 } // end class FirebaseManager
 
-import Security
-
-// MARK: - CryptoHelper for Client-Side Encryption (CSE)
+// MARK: - CryptoHelper (Hashing for Firebase-safe keys; plain-text pass-through for values)
 struct CryptoHelper {
     
-    private static let keychainService = "com.group4.Samwaad.security"
-    private static let keychainAccount = "CSE_SymmetricKey"
-    
-    /// Returns the shared symmetric key from .env, Keychain, or generates a secure random 256-bit key.
-    private static let sharedKey: SymmetricKey = {
-        // 1. Attempt to read from .env file if present
-        if let path = Bundle.main.path(forResource: ".env", ofType: nil) ?? Bundle.main.path(forResource: "env", ofType: "txt") {
-            do {
-                let content = try String(contentsOfFile: path, encoding: .utf8)
-                for line in content.components(separatedBy: .newlines) {
-                    let parts = line.split(separator: "=", maxSplits: 1).map(String.init)
-                    if parts.count == 2, parts[0].trimmingCharacters(in: .whitespaces) == "SYMMETRIC_KEY" {
-                        let keyString = parts[1].trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: "\"", with: "")
-                        if let keyData = Data(hexString: keyString), keyData.count == 32 {
-                            return SymmetricKey(data: keyData)
-                        }
-                    }
-                }
-            } catch {
-                print("CryptoHelper: Could not read .env file.")
-            }
-        }
-        
-        // 2. Attempt to retrieve existing key from iOS Keychain
-        if let existingKeyData = loadKeyFromKeychain() {
-            return SymmetricKey(data: existingKeyData)
-        }
-        
-        // 3. Generate a new cryptographically secure 256-bit random key and save to Keychain
-        let newKey = SymmetricKey(size: .bits256)
-        let newKeyData = newKey.withUnsafeBytes { Data($0) }
-        saveKeyToKeychain(newKeyData)
-        return newKey
-    }()
-    
-    // MARK: - Keychain Helpers
-    
-    private static func loadKeyFromKeychain() -> Data? {
-        let query: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: keychainService,
-            kSecAttrAccount as String: keychainAccount,
-            kSecReturnData as String: true,
-            kSecMatchLimit as String: kSecMatchLimitOne
-        ]
-        
-        var dataTypeRef: AnyObject?
-        let status = SecItemCopyMatching(query as CFDictionary, &dataTypeRef)
-        if status == errSecSuccess, let data = dataTypeRef as? Data, data.count == 32 {
-            return data
-        }
-        return nil
-    }
-    
-    private static func saveKeyToKeychain(_ keyData: Data) {
-        let query: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: keychainService,
-            kSecAttrAccount as String: keychainAccount,
-            kSecValueData as String: keyData,
-            kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
-        ]
-        
-        SecItemDelete(query as CFDictionary)
-        SecItemAdd(query as CFDictionary, nil)
-    }
-    
-    // MARK: - Encryption & Decryption
-    
     static func encrypt(_ plainText: String?) -> String? {
-        guard let plainText = plainText, let data = plainText.data(using: .utf8) else { return nil }
-        do {
-            let sealedBox = try AES.GCM.seal(data, using: sharedKey)
-            return sealedBox.combined?.base64EncodedString()
-        } catch {
-            print("CryptoHelper: Encryption failed - \(error.localizedDescription)")
-            return nil
-        }
+        return plainText
     }
     
-    static func decrypt(_ base64String: String?) -> String? {
-        guard let base64String = base64String, let data = Data(base64Encoded: base64String) else { return nil }
-        do {
-            let sealedBox = try AES.GCM.SealedBox(combined: data)
-            let decryptedData = try AES.GCM.open(sealedBox, using: sharedKey)
-            return String(data: decryptedData, encoding: .utf8)
-        } catch {
-            print("CryptoHelper: Decryption failed - \(error.localizedDescription)")
-            return nil
-        }
+    static func decrypt(_ value: String?) -> String? {
+        return value
     }
     
     static func decryptOrOriginal(_ value: String) -> String {
-        return decrypt(value) ?? value
+        return value
     }
     
     // MARK: - Hashing (One-way)
@@ -1095,24 +1009,5 @@ struct CryptoHelper {
         let data = Data(identifier.utf8)
         let hash = SHA256.hash(data: data)
         return hash.compactMap { String(format: "%02x", $0) }.joined()
-    }
-}
-
-fileprivate extension Data {
-    init?(hexString: String) {
-        let length = hexString.count / 2
-        var data = Data(capacity: length)
-        var index = hexString.startIndex
-        for _ in 0..<length {
-            let nextIndex = hexString.index(index, offsetBy: 2)
-            let bytes = hexString[index..<nextIndex]
-            if var num = UInt8(bytes, radix: 16) {
-                data.append(&num, count: 1)
-            } else {
-                return nil
-            }
-            index = nextIndex
-        }
-        self = data
     }
 }
