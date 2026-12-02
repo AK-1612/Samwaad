@@ -160,12 +160,13 @@ class VoiceCalibrationViewController: UIViewController {
         statusStack.distribution = .fillEqually
         statusStack.spacing = 12
         statusStack.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(statusStack)
+        let containerView = promptCardView.superview ?? view!
+        containerView.addSubview(statusStack)
 
         NSLayoutConstraint.activate([
             statusStack.topAnchor.constraint(equalTo: promptCardView.bottomAnchor, constant: 16),
-            statusStack.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 40),
-            statusStack.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -40),
+            statusStack.leadingAnchor.constraint(equalTo: containerView.safeAreaLayoutGuide.leadingAnchor, constant: 40),
+            statusStack.trailingAnchor.constraint(equalTo: containerView.safeAreaLayoutGuide.trailingAnchor, constant: -40),
             statusStack.heightAnchor.constraint(equalToConstant: 30)
         ])
 

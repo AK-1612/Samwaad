@@ -190,6 +190,13 @@ class ChatHistoryViewController: UIViewController {
     private var isProcessing = false
     private(set) var generatedNotesText: String = "Generating summary..."
 
+    override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
+        super.viewWillTransition(to: size, with: coordinator)
+        coordinator.animate(alongsideTransition: { [weak self] _ in
+            self?.collectionView?.collectionViewLayout.invalidateLayout()
+        })
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemGroupedBackground

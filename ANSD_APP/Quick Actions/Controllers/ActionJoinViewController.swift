@@ -63,6 +63,13 @@ class ActionJoinViewController: UIViewController, UICollectionViewDelegate, UICo
     private let MAX_BUBBLE_CHAR_LIMIT = 180
 
     // MARK: - Lifecycle
+    override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
+        super.viewWillTransition(to: size, with: coordinator)
+        coordinator.animate(alongsideTransition: { [weak self] _ in
+            self?.collectionView?.collectionViewLayout.invalidateLayout()
+        })
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = sessionTitle

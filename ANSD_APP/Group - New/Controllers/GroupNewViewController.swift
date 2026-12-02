@@ -64,6 +64,13 @@ class GroupNewViewController: UIViewController, UICollectionViewDelegate, UIColl
         var consumedTranscriptOffset = 0
         private let MAX_BUBBLE_CHAR_LIMIT = 180
 
+        override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
+            super.viewWillTransition(to: size, with: coordinator)
+            coordinator.animate(alongsideTransition: { [weak self] _ in
+                self?.collectionView?.collectionViewLayout.invalidateLayout()
+            })
+        }
+
         override func viewDidLoad() {
             super.viewDidLoad()
 
