@@ -9,10 +9,12 @@
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.googleusercontent.apps.501499953296-p7d9iavub6iaf40m9rpvkoui7edoi9u5</string>
+				<string>com.googleusercontent.apps.501499953296-s7l38pdibk59dojke34qivafreli45id</string>
 			</array>
 		</dict>
 	</array>
+	<key>GIDClientID</key>
+	<string>501499953296-s7l38pdibk59dojke34qivafreli45id.apps.googleusercontent.com</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

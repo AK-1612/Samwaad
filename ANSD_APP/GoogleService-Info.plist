@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>501499953296-p7d9iavub6iaf40m9rpvkoui7edoi9u5.apps.googleusercontent.com</string>
+	<string>501499953296-s7l38pdibk59dojke34qivafreli45id.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.501499953296-p7d9iavub6iaf40m9rpvkoui7edoi9u5</string>
+	<string>com.googleusercontent.apps.501499953296-s7l38pdibk59dojke34qivafreli45id</string>
 	<key>API_KEY</key>
 	<string>AIzaSyC5kEKReo4Cq15doO58QJB6tS2KdmfVLtA</string>
 	<key>GCM_SENDER_ID</key>
@@ -13,7 +13,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.mitwpu.samwad</string>
+	<string>com.mitwputeam4.samwaad</string>
 	<key>PROJECT_ID</key>
 	<string>ansd-f90fc</string>
 	<key>STORAGE_BUCKET</key>
@@ -29,7 +29,7 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:501499953296:ios:cf93bcc290d634a3df5815</string>
+	<string>1:501499953296:ios:b5789f94b2ebcb86df5815</string>
 	<key>DATABASE_URL</key>
 	<string>https://ansd-f90fc-default-rtdb.asia-southeast1.firebasedatabase.app</string>
 </dict>
