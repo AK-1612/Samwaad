@@ -267,7 +267,7 @@
 				INFOPLIST_FILE = ANSD_APP/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Sāmwaad";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSContactsUsageDescription = "Sāmwaad accesses your contacts to allow you to quickly select and invite participants to group conversations.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Sāmwaad uses your location to automatically add contextual venue or meeting location tags to your session summaries.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Sāmwaad requires access to your microphone to capture real-time spoken conversations for live captioning and on-device speaker diarization.";
@@ -315,7 +315,7 @@
 				INFOPLIST_FILE = ANSD_APP/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Sāmwaad";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSContactsUsageDescription = "Sāmwaad accesses your contacts to allow you to quickly select and invite participants to group conversations.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Sāmwaad uses your location to automatically add contextual venue or meeting location tags to your session summaries.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Sāmwaad requires access to your microphone to capture real-time spoken conversations for live captioning and on-device speaker diarization.";
