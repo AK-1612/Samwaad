@@ -478,9 +478,12 @@
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
                                     <constraint firstItem="rkg-DA-2GJ" firstAttribute="leading" secondItem="W1i-SR-Jbk" secondAttribute="leading" constant="16" id="3zH-ug-8Zc"/>
+                                    <constraint firstItem="rkg-DA-2GJ" firstAttribute="top" relation="greaterThanOrEqual" secondItem="W1i-SR-Jbk" secondAttribute="top" constant="20" id="rkg-top-min"/>
+                                    <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="rkg-DA-2GJ" secondAttribute="bottom" constant="20" id="rkg-bot-min"/>
                                     <constraint firstItem="rkg-DA-2GJ" firstAttribute="centerY" secondItem="W1i-SR-Jbk" secondAttribute="centerY" id="Wl0-S8-6SZ"/>
                                     <constraint firstAttribute="trailing" secondItem="rkg-DA-2GJ" secondAttribute="trailing" constant="16" id="jcP-HQ-YYo"/>
                                     <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="140" id="rcR-Wx-2G5"/>
+                                    <constraint firstAttribute="height" constant="160" priority="750" id="rcR-Wx-pref"/>
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ooy-sQ-85C" userLabel="Visualizer Container View">
@@ -529,16 +532,20 @@
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="W1i-SR-Jbk" firstAttribute="leading" secondItem="cal-ct-001" secondAttribute="leading" constant="24" id="69y-7o-TNZ"/>
-                            <constraint firstAttribute="trailing" secondItem="T6e-G8-TcI" secondAttribute="trailing" constant="24" id="FjQ-oF-uzI"/>
-                            <constraint firstItem="T6e-G8-TcI" firstAttribute="leading" secondItem="cal-ct-001" secondAttribute="leading" constant="24" id="G6Z-gE-nmf"/>
+                            <constraint firstItem="W1i-SR-Jbk" firstAttribute="centerX" secondItem="cal-ct-001" secondAttribute="centerX" id="cal-card-cx"/>
+                            <constraint firstItem="W1i-SR-Jbk" firstAttribute="width" relation="lessThanOrEqual" constant="520" id="cal-card-mw"/>
+                            <constraint firstItem="W1i-SR-Jbk" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="cal-ct-001" secondAttribute="leading" constant="24" id="69y-7o-TNZ"/>
+                            <constraint firstItem="W1i-SR-Jbk" firstAttribute="leading" secondItem="cal-ct-001" secondAttribute="leading" constant="24" priority="750" id="69y-7o-pref"/>
+                            <constraint firstItem="T6e-G8-TcI" firstAttribute="trailing" secondItem="W1i-SR-Jbk" secondAttribute="trailing" id="FjQ-oF-uzI"/>
+                            <constraint firstItem="T6e-G8-TcI" firstAttribute="leading" secondItem="W1i-SR-Jbk" secondAttribute="leading" id="G6Z-gE-nmf"/>
                             <constraint firstItem="0ee-0B-G9N" firstAttribute="top" secondItem="T6e-G8-TcI" secondAttribute="bottom" relation="greaterThanOrEqual" constant="24" id="cal-gap-rec"/>
                             <constraint firstAttribute="bottom" secondItem="skip-btn-id" secondAttribute="bottom" constant="24" id="Lcv-Ip-hCJ"/>
                             <constraint firstItem="skip-btn-id" firstAttribute="top" secondItem="0ee-0B-G9N" secondAttribute="bottom" constant="16" id="skip-c-top"/>
                             <constraint firstItem="skip-btn-id" firstAttribute="centerX" secondItem="0ee-0B-G9N" secondAttribute="centerX" id="skip-c-cx"/>
                             <constraint firstItem="W1i-SR-Jbk" firstAttribute="top" secondItem="cal-ct-001" secondAttribute="top" constant="24" id="NLm-4i-Df5"/>
                             <constraint firstItem="T6e-G8-TcI" firstAttribute="top" secondItem="ooy-sQ-85C" secondAttribute="bottom" constant="40" id="O1m-91-RYC"/>
-                            <constraint firstAttribute="trailing" secondItem="W1i-SR-Jbk" secondAttribute="trailing" constant="24" id="O4w-pv-Yad"/>
+                            <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="W1i-SR-Jbk" secondAttribute="trailing" constant="24" id="O4w-pv-Yad"/>
+                            <constraint firstAttribute="trailing" secondItem="W1i-SR-Jbk" secondAttribute="trailing" constant="24" priority="750" id="O4w-pv-pref"/>
                             <constraint firstItem="ooy-sQ-85C" firstAttribute="centerX" secondItem="cal-ct-001" secondAttribute="centerX" id="ONl-oK-T6F"/>
                             <constraint firstItem="ooy-sQ-85C" firstAttribute="top" secondItem="W1i-SR-Jbk" secondAttribute="bottom" constant="60" id="XCl-Jd-Grb"/>
                             <constraint firstItem="0ee-0B-G9N" firstAttribute="centerX" secondItem="cal-ct-001" secondAttribute="centerX" id="fGh-be-vZq"/>

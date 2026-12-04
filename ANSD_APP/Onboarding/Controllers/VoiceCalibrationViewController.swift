@@ -165,8 +165,8 @@ class VoiceCalibrationViewController: UIViewController {
 
         NSLayoutConstraint.activate([
             statusStack.topAnchor.constraint(equalTo: promptCardView.bottomAnchor, constant: 16),
-            statusStack.leadingAnchor.constraint(equalTo: containerView.safeAreaLayoutGuide.leadingAnchor, constant: 40),
-            statusStack.trailingAnchor.constraint(equalTo: containerView.safeAreaLayoutGuide.trailingAnchor, constant: -40),
+            statusStack.leadingAnchor.constraint(equalTo: promptCardView.leadingAnchor, constant: 16),
+            statusStack.trailingAnchor.constraint(equalTo: promptCardView.trailingAnchor, constant: -16),
             statusStack.heightAnchor.constraint(equalToConstant: 30)
         ])
 
